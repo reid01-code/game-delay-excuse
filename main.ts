@@ -11,7 +11,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "Our open world got so big the NPCs unionised, demanded weekends off, and are now picketing the loading screen until we finish the game they live in.";
+  "Our open world got so big the NPCs unionised, demanded weekends off, and are now picketing the loading screen, which is why the game is delayed again.";
 const MAX_CHARS = 200;
 
 type Check = { label: string; ok: (s: string) => boolean };
@@ -33,6 +33,10 @@ const CHECKS: Check[] = [
   {
     label: "names the game being finished",
     ok: (s) => s.includes("game"),
+  },
+  {
+    label: "names the delay",
+    ok: (s) => /delay/i.test(s),
   },
 ];
 
